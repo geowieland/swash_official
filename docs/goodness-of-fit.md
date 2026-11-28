@@ -107,6 +107,9 @@ where $$\mathbb{1}(\cdot)$$ is the indicator function, which equals 1 if the con
 
 Observations with zero observed values must be excluded from the APE calculation.
 
+## Futher notes
+
+Whether — and, if so, which — goodness-of-fit metrics are applied when parameterizing phenomenological models of the growth of infection waves (e.g., [logistic growth model](logistic-growth.md)) depends on the purpose of the study. Such indicators are particularly relevant when comparing different types of models in terms of their forecasting capability[<a href="#ref-3">3</a>][<a href="#ref-4">4</a>].
 
 ## References
 
@@ -119,3 +122,13 @@ New York, NY: Taylor & Francis. [10.1201/9780367816377](https://doi.org/10.1201/
 [2] Buturac G (2022)
 Measurement of Economic Forecast Accuracy: A Systematic Overview of the Empirical Literature. 
 *Journal of Risk and Financial Management* 15(1), 1. [10.3390/jrfm15010001](https://doi.org/10.3390/jrfm15010001)
+
+<a id="ref-3"></a>
+[3] Pell B, Kuang Y, Viboud C, Chowell G (2018) 
+Using phenomenological models for forecasting the 2015 Ebola challenge. 
+*Epidemics* 22, 62–70. [10.1016/j.epidem.2016.11.002](https://doi.org/10.1016/j.epidem.2016.11.002)
+
+<a id="ref-4"></a>
+[4] Liyanage YR, Chowell G, Pogudin G, Tuncer N (2025) 
+Structural and Practical Identifiability of Phenomenological Growth Models for Epidemic Forecasting. 
+*Viruses* 17(4), 496. [10.3390/v17040496](https://doi.org/10.3390/v17040496)
