@@ -15,16 +15,16 @@ Are there significant hotspots or clusters of infections?
 The target audience of this `R` package consists of researchers and practitioners in the fields of health geography, 
 spatial epidemiology, and statistics. However, many applications are also relevant to other fields of research, 
 such as econometrics or geoinformation science. The package bundles functions and analysis workflows developed by the author 
-between 2020 and 2023 for the quantitative analysis of (panel) infection data during the COVID-19 pandemic. 
+between 2020 and 2022 for the quantitative analysis of (panel) infection data during the COVID-19 pandemic. 
 The aim was to consolidate these methods and analysis tools into a unified and coherent framework.
 Users simply need to import their infection panel data once; 
 based on this, they can calculate additional indicators and run the built-in analyses successively.
 
-Spread velocity may be analysed with the Swash-Backwash Model of the Single Epidemic Wave and 
+Spread velocity may be analysed with the *Swash-Backwash Model of the Single Epidemic Wave* and 
 corresponding functions for bootstrap confidence intervals, country comparison, and visualization of results.
-Differences in epidemic growth between regions may be analysed using logistic growth models, 
-exponential growth models, Hawkes processes and breakpoint analyses. 
-Clusters and hotspots may be analysed with spatial statistics such as Getis-Ord and Moran's I.
+Differences in epidemic growth between regions may be analysed using *logistic growth models*, 
+*exponential growth models*, *generalized growth models*, *Hawkes processes* and *breakpoint analyses*. 
+Clusters and hotspots may be analysed with spatial statistics such as *Getis-Ord* and *Moran's I*.
 All functionalities are accessed by the class `infpan` for infections panel data defined in this package, 
 which is built from a `data.frame` provided by the user. It is also possible to plot maps from `infpan` instances.
 All analysis functions (e.g., Swash-Backwash Model, phenomenological growth models) may be used stand-alone as well.
@@ -44,13 +44,13 @@ Thomas Wieland [ORCID](https://orcid.org/0000-0001-5168-9846) [EMail](mailto:geo
 ## Documentation
 
 - [Methodological handbook (GitHub Pages)](https://geowieland.github.io/swash_official/)
-- [Reference manual (CRAN)](https://cran.r-project.org/web/packages/swash/refman/swash.html)
+- [Reference manual (CRAN)](https://cran.r-project.org/package=swash)
 
 ## Citation
 
 If you use this software, please cite:
 
-Wieland, T. (2026). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.0.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
+Wieland, T. (2026). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
 
 
 ## Installation
@@ -75,7 +75,7 @@ The `R` library `swash` is a toolbox for quantitative analysis in health geograp
 In order to use all functionalities, the user should import her/his infections panel data using the function `load_infections_paneldata()`, which returns an instance of class `infpan`. The panel data is checked whether it is balanced and whether it includes missing values. From an `infpan` object, the user may utilize the following built-in analysis and visualization functions:
 
 - *Swash-Backwash Model of the Single Epidemic Wave*, including further analysis towards bootstrap-based inference and country comparison as well as visualization
-- Growth Analysis with *logistic* and *exponential growth models* for cumulative or new (e.g., daily, weekly) infections, including visualization
+- Growth Analysis with *logistic*, *exponential* and *generalized growth models* for cumulative or new (e.g., daily, weekly) infections, including visualization
 - *Breakpoints analysis* using the *Bai-Perron algorithm* implemented in `strucchange::breakpoints`, including visualization
 - *Hawkes process* models for new (e.g., daily, weekly) infections, including visualization
 - Spatial statistics for the identification of clusters/hotspots, such as *Moran's I* and *Getis-Ord*, implemented in `spdep` and `sfdep`
@@ -83,8 +83,10 @@ In order to use all functionalities, the user should import her/his infections p
 - Plots of infection curves by region
 - Map plots of infection indicators and (local) spatial statistics
 
-infpan objects and objects resulting from the functions mentioned above have summary() and plot() methods. 
-All mentioned functions may be used stand-alone as well.
+When applied to `infpan` instances, the analysis functions return instances of specific classes 
+(e.g., `growthmodels` for phenomenological growth models, or `sbm` for the Swash-Backwash Model).
+`infpan` objects and all objects resulting from the functions mentioned above have summary() and plot() methods.
+All mentioned functions may be used stand-alone as well (e.g., ).
 Every change (e.g., the calculation of a new indicator) within an object is tracked with a timestamp.
 
 
@@ -273,16 +275,11 @@ Assessing the effectiveness of non-pharmaceutical interventions in the SARS-CoV-
 *Journal of Public Health: From Theory to Practice*, 33(11), 2497–2511. [10.1007/s10389-024-02218-x](https://doi.org/10.1007/s10389-024-02218-x)
 
 
-## What's new (v3.0.3)
+## AI Usage Statement
 
-### Bugfixes
-- `breaks_growth()` and `plot(breaksgrowth)` now treat results with less than two segments (which are rare) correctly 
-- `calculate_rollmean(infpan)` and `calculate_rollsum(infpan)`: Check of the specified rolling window `k` with respect to the number of time points in the `infpan` object
-- Check for `NA` values in observed and expected vectors in `binary_metrics()`
-- Check for regions without any infection cases when using the Swash-Backwash Model with `swash_backwash()` or `swash(infpan)`
-- Corrections in RD documentations
-
-### Other
-- Comprehensive and consistent validation of user-supplied time-series and panel data across all functions and methods that utilize time series; included `impute_missing_values` option 
-- `exponential growth()`: Doubling time is set to `NA` if the estimated growth rate `r` is non-positive 
-- If no start values for NLS estimation is specified in `exponential_growth()`, coefficients from the OLS estimation are used as start values (as in `logistic_growth()`)
+This software was developed without the use of AI-generated code.
+The core functions of the package — specifically the model analyses and other calculations — were developed between 2020 and 2022, 
+prior to the widespread public availability of generative AI tools such as `ChatGPT` or `Claude Code`. 
+Such applications were not accessible to the author at that time.
+The methodological handbook and the reference manual were written without the use of AI tools. 
+In the methodological handbook, `ChatGPT`, running with `GPT-6 Luna` (by OpenAI), was used to construct the template for the default HTML layout.
