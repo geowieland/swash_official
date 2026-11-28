@@ -33,11 +33,11 @@ From an \code{infpan} object, the user may utilize the following built-in analys
 
 \itemize{
     \item{\emph{Swash-Backwash Model of the Single Epidemic Wave}, including further analysis towards bootstrap-based inference and country comparison as well as visualization}
-    \item{\emph{Growth Analysis} with \emph{logistic} and \emph{exponential growth models} for cumulative or new (e.g., daily, weekly) infections, 
+    \item{\emph{Growth Analysis} with \emph{logistic}, \emph{exponential} and \emph{generalized growth models} for cumulative or new (e.g., daily, weekly) infections, 
     including visualization}
-    \item{\emph{Hawkes process} models for new infection cases (e.g., daily, weekly), including visualization}
     \item{\emph{Breakpoints analysis} using the \emph{Bai-Perron algorithm} implemented in \code{strucchange::breakpoints}, 
     including visualization}
+    \item{\emph{Hawkes process} models for new infection cases (e.g., daily, weekly), including visualization}
     \item{Spatial statistics for the identification of clusters/hotspots, such as \emph{Moran's I} and \emph{Getis-Ord}, 
     implemented in \code{spdep} and \code{sfdep}}
     \item{Calculation of further epidemic indicators from the infections panel data such as the \emph{effective reproduction number}}
@@ -68,7 +68,7 @@ This makes it possible to check whether the spatial spread velocity of a communi
 the result is an object of class \code{countries}. To calculate the SBM model based on an \code{infpan} object, use the corresponding method \code{swash(infpan)}.
 
 The library allows for estimating growth models based on time series of infections. 
-Logistic and exponential growth models (see, e.g., Chowell et al. 2014, 2015, Pell et al. 2018, Wieland 2020a, 2020b) 
+Logistic, exponential and generalized growth models (see, e.g., Chowell et al. 2014, 2015, Pell et al. 2018, Viboud et al. 2016, Wieland 2020a, 2020b) 
 as well as Hawkes process models (see, e.g. Rizoiu et al. 2018) are provided.
 Logistic and exponential growth models are estimated via OLS (Ordinary Least Squares) and/or NLS (Nonlinear least squares).
 All model estimations include the calculation of goodness-of-fit metrics (e.g., \eqn{R^2}, \eqn{RMSE}, \eqn{MAE}, \eqn{MAPE}).
@@ -94,6 +94,11 @@ For example, \code{metrics()} and \code{binary_metrics()} calculate goodness-of-
 for continuous and binary outcome variables, respectively.
 The \code{plot_coef_ci()} function allows regression model results (estimates and confidence intervals) to be visualized in an appealing way.
 The package includes example data from the COVID-19 pandemic.
+}
+
+\note{
+  See the \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for descriptions
+  of the included analysis functions.
 }
 
 \author{
@@ -134,10 +139,11 @@ Pell B, Kuang Y, Viboud C, Chowell G (2018)
 Using phenomenological models for forecasting the 2015 ebola challenge. 
 \emph{Epidemics} 22, 62–70. \doi{https://doi.org/10.1016/j.epidem.2016.11.002}
 
-Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) SIR-Hawkes: Linking Epidemic Models and Hawkes
+Rizoiu MA, Mishra S, Kong Q, Carman M, Xie L. (2018) 
+SIR-Hawkes: Linking Epidemic Models and Hawkes
 Processes to Model Diffusions in Finite Populations. In: \emph{Proceedings of the 2018 World Wide Web Conference. 
-WWW’18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
-Steering Committee, p. 419–428. \doi{https://doi.org/10.1145/3178876.3186108}
+WWW'18}. Republic and Canton of Geneva, CHE: International World Wide Web Conferences
+Steering Committee, p. 419-428. \doi{https://doi.org/10.1145/3178876.3186108}
 
 Rotejanaprasert C, Chinpong K, Lawson AB, Chienwichai P, Maude RJ (2024)
 Evaluation and comparison of spatial cluster detection methods for improved decision making of disease surveillance: 
@@ -155,6 +161,10 @@ Spatial growth rate of emerging SARS-CoV-2 lineages in England, September 2020�
 Viboud C, Bjørnstad ON, Smith DL, Simonsen L, Miller MA, Grenfell BT (2006) 
 Synchrony, Waves, and Spatial Hierarchies in the Spread of Influenza. 
 \emph{Science} 312, 447-451. \doi{https://doi.org/10.1126/science.1125237}
+
+Viboud C, Simonsen L, Chowell G (2016)
+A generalized-growth model to characterize the early ascending phase of infectious disease outbreaks.
+\emph{Epidemics} 16, 25-35. \doi{http://dx.doi.org/10.1016/j.epidem.2016.01.002}
 
 Wieland T (2020a) 
 Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germany at the County Level. 
@@ -175,6 +185,10 @@ Assessing the effectiveness of non-pharmaceutical interventions in the SARS-CoV-
 Zeileis C, Kleiber W, Krämer K, Hornik K (2003) Testing and dating of structural changes in practice. 
 \emph{Computational Statistics & Data Analysis} 44(1-2), 109-123. 
 \doi{https://doi.org/10.1016/S0167-9473(03)00030-6}
+
+Unwin HJT, Routledge I, Flaxman S, Rizoiu M-A, Lai S, Cohen J, Weiss DJ, Mishra S, Bhatt S (2021) 
+Using Hawkes Processes to model imported and local malaria cases in near-elimination settings. 
+\emph{PLoS Computational Biology} 17(4), e1008830. \doi{https://doi.org/10.1371/journal.pcbi.1008830}
 }
 
 \keyword{package}
