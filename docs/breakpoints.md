@@ -10,7 +10,7 @@ Consider a linear regression model for a time series with $$T$$ time points or o
 
 $$y_t = \alpha + \beta \cdot t + \epsilon_t$$
 
-where $$y_t$$ is the dependent variable, $$t$$ is the time index $$t = 1,2,...,T$$, $$\alpha$$ and $$\beta$$ are the regression coefficients to be estimated (intercept and slope, respectively), and $$epsilon_t$$ denotes the stochastic error term.
+where $$y_t$$ is the dependent variable, $$t$$ is the time index $$t = 1,2,...,T$$, $$\alpha$$ and $$\beta$$ are the regression coefficients to be estimated (intercept and slope, respectively), and $$\epsilon_t$$ denotes the stochastic error term.
 
 A structural change in the time series occurs when, from a given time point $$t_C$$ onwards, one or more regression coefficients (intercept and/or slope) differ significantly from their values before $$t_C$$. To test the hypothesis that the regression coefficients differ significantly before and after a specific, a priori defined time point $$t_C$$, one can use the *Chow test*. The Chow test examines the null hypothesis that the regression coefficients are identical across the two subperiods against the alternative hypothesis that at least one coefficient differs. To represent a structural break at time $$t_C$$, the time-series model is extended to include a dummy variable that indicates time points from $$t_C$$ onwards, as well as an interaction variable between this dummy and $$t$$[<a href="#ref-2">2</a>][<a href="#ref-3">3</a>].
 
