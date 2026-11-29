@@ -13,17 +13,17 @@ We have an area $$A$$ (e.g., country) which consists of $$J$$ ($$j = 1,2,...,J$$
 
 Over the course of an infection wave, the regions within the total area of investigation fall into one of three mutually exclusive states: regions where no infections have (yet) occurred at time $$t$$ (*susceptible areas*), regions where infections are occurring at time $$t$$ (*infected areas*), and regions where infections are no longer occurring at time $$t$$ (*recovered areas*). Just as the sum of the susceptible, infected, and recovered populations in the SIR model equals the total population, the sum of the three area integrals corresponds to the entire area[<a href="#ref-1">1</a>]:
 
-$$S_A + I_A + R_A = 1 = A$$
+$$S_A + I_A + R_A = 1$$
 
 where $$S_A$$ contains all susceptible regions, $$I_A$$ contains all infected regions, and $$R_A$$ contains all recovered regions within the total area of investigation, $$A$$.
 
 For a given region $$j$$ in which an infection first occurred (or was first detected), we refer to the point in time $$t$$ when this took place (e.g., day, week, month) as the *leading edge* (LE). The point in time when the last infection was reported is called the *following edge* (FE). For both edges, a time-weighted arithmetic mean is defined, which indicates the average time of arrival or, respectively, the average time of decay of the epidemic wave across all regions[<a href="#ref-1">1</a>][<a href="#ref-2">2</a>]:
 
-$$\bar{t}_{LE} = \frac{1}{J_{LE}} \sum_{t=1}^T t \cdot N_{t,LE}$$
+$$\bar{t}_{LE} = \frac{1}{J_{LE}} \sum_{t=1}^T t \cdot n_{t,LE}$$
 
-$$\bar{t}_{FE} = \frac{1}{J_{FE}} \sum_{t=1}^T t \cdot N_{t,FE}$$
+$$\bar{t}_{FE} = \frac{1}{J_{FE}} \sum_{t=1}^T t \cdot n_{t,FE}$$
 
-where $$\bar{t}_{LE}$$ and $$\bar{t}_{LE}$$ are time-weighted arithmetic means, which represent the average time of arrival and departure of the epidemic wave across the regions, and $$N_{t,LE}$$ and $$N_{t,FE}$$ is the number of regions whose leading edge and following edge, respectively, occurred in time period $$t$$.
+where $$\bar{t}_{LE}$$ and $$\bar{t}_{LE}$$ are time-weighted arithmetic means, which represent the average time of arrival and departure of the epidemic wave across the regions, and $$n_{t,LE}$$ and $$n_{t,FE}$$ is the number of regions whose leading edge and following edge, respectively, occurred in time period $$t$$.
 
 An initial measure of the rate of spatial spread is the difference between the two:
 
