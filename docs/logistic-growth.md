@@ -16,7 +16,7 @@ where $$C_t$$ is the number of cumulative infections at time point $$t$$, $$t$$ 
 
 The first derivative (infection rate) equals:
 
-$$\frac{dC}{dt} = r \cdot C \cdot \Bigl(1-\frac{C_t}{S} \Bigr)$$
+$$\frac{dC}{dt} = N_t = r \cdot C \cdot \Bigl(1-\frac{C_t}{S} \Bigr)$$
 
 The inflection point of the logistic curve is, dependent on the saturation value, equal to
 
@@ -60,7 +60,7 @@ Assuming that the saturation value is also to be estimated, the following estima
 2. Use the best estimate of $$S$$ and use it to transform the $$C_t$$ values into $$y_t^*$$. Fit another OLS model.
 3. Calculate the estimates of $$\hat{C}_{0}$$ and $$\hat{r}$$ from the regression coefficients $$a$$ and $$b$$.
 4. Use $$\hat{C}_{0}$$ and $$\hat{r}$$ as start values for an NLS estimation. If NLS estimation fails for some reason, use the estimates from the OLS transformation.
-5. Compute goodness-of-fit metrics such as the sum of squared residuals, [R-squared](https://en.wikipedia.org/wiki/Coefficient_of_determination), [RMSE](https://en.wikipedia.org/wiki/Root_mean_square_deviation), or [MAPE](https://en.wikipedia.org/wiki/Mean_absolute_percentage_error) for both models and choose the better one.
+5. Compute goodness-of-fit metrics such as the sum of squared residuals, [R-squared](goodness-of-fit.md#coefficient-of-determination-r-squared-r), [RMSE](goodness-of-fit.md#root-mean-squared-error-rmse), or [MAPE](goodness-of-fit.md#mean-absolute-percentage-error-mape) for both models and choose the better one.
 
 ## Further notes
 

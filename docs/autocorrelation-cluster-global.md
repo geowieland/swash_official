@@ -1,4 +1,4 @@
-# Statistics for spatial autocorrelation and clusters
+# Global statistics for spatial autocorrelation and clusters
 
 ## Background
 
@@ -64,39 +64,10 @@ $$Z = \frac{G - E(G)}{\sqrt{Var(G)}}$$
 
 where $$G$$ is the observed Getis-Ord statistic, $$E(G)$$ is its expectd value under the null hypothesis, and $$Var(G)$$ is its variance. The resulting Z-score indicates whether high or low values are significantly spatially clustered. A positive Z-score indicates clustering of high values, whereas a negative Z-score indicates clustering of low values.
 
-## Local statistics
-
-The latter approaches calculate indicators for any spatial object. These are typically called *LISA (Local Indicators of Spatial Association)*[<a href="#ref-9">9</a>][<a href="#ref-10">10</a>]:
-
-### Local Getis-Ord Gi Statistic $$G_i^*$$
-
-Getis-Ord $$G_i^*$$ identifies local spatial clusters of high or low values by detecting statistically significant hotspots and cold spots at specific locations within a study area:
-
-$$G_i^* = \frac{\sum_j w_{ij} x_j}{\sum_j x_j}$$
-
-where $$G_i^*$$ is the local $$G$$ statistic for spatial unit $$i$$, $$w_{ij}$$ is the [spatial weight between spatial units $$i$$ and $$j$$](neighborhood-matrix.md#spatial-weights-matrix), and $$x_j$$ is the observed attribute value for spatial unit $$j$$. The statistic measures the local spatial concentration of high or low values around a specific spatial unit $$i$$, *including the unit $$i$$ itself*.
-
-The expected value under the null hypothesis (= there is no clustering surrounding region $$i$$) equals:
-
-$$E(G_i^*) = \frac{\sum_j w_{ij}}{n}$$
-
-where $$n$$ is the total number of spatial units and $$w_{ij}$$ represents the spatial weights.
-
-The variance of $$G_i^*$$ is calculated as follows:
-
-$$Var(G_i^*) = E[(G_i^*)^2] - [E(G_i^*)]^2$$
-
-where $$E[(G_i^*)^2]$$ is the expected squared value of the local Getis-Ord Gi* statistic under the null hypothesis of spatial randomness.
-
-For the significance test, the value of $$G_i^*$$ is converted into the following test statistic:
-
-$$Z(G_i^*) = \frac{G_i^* - E(G_i^*)}{\sqrt{Var(G_i^*)}}$$
-
-where $$G_i^*$$ is the observed local Getis-Ord statistic, $$E(G_i^*)$$ is its expected value under the null hypothesis, and $$Var(G_i^*)$$ is its variance. The resulting $$Z$$ score indicates whether high or low values are significantly spatially clustered around location $$i$$. A significantly positive $$Z$$ score indicates a *hotspot*, whereas a significantly negative $$Z$$ score indicates a *cold spot*.
 
 ## Further notes
 
-In the context of the SARS-CoV-2/COVID-19 outbreak that began in 2020, several studies examined the spatial distribution of SARS-CoV-2 infections and/or COVID-19-associated deaths, employing indicators of spatial autocorrelation such as [Moran's I](#morans-i). In all cases, these analyses revealed a greater or lesser degree of spatial dependence, with several clearly identifiable clusters[<a href="#ref-6">6</a>][<a href="#ref-11">11</a>][<a href="#ref-12">12</a>][<a href="#ref-13">13</a>]. In one instance, an analysis of German counties during the first SARS-CoV-2 wave revealed that both COVID-19-associated deaths per capita and the intrinsic growth rates derived from [logistic growth models](logistic-growth.md) exhibit spatial autocorrelation[<a href="#ref-14">14</a>].
+In the context of the SARS-CoV-2/COVID-19 outbreak that began in 2020, several studies examined the spatial distribution of SARS-CoV-2 infections and/or COVID-19-associated deaths, employing indicators of spatial autocorrelation such as [Moran's I](#morans-i). In all cases, these analyses revealed a greater or lesser degree of spatial dependence, with several clearly identifiable clusters[<a href="#ref-6">6</a>][<a href="#ref-9">9</a>][<a href="#ref-10">10</a>][<a href="#ref-11">11</a>]. In one instance, an analysis of German counties during the first SARS-CoV-2 wave revealed that both COVID-19-associated deaths per capita and the intrinsic growth rates derived from [logistic growth models](logistic-growth.md) exhibit spatial autocorrelation[<a href="#ref-12">12</a>].
 
 
 ## References
@@ -142,32 +113,22 @@ The analysis of spatial association by use of distance statistics.
 Notes on Continuous Stochastic Phenomena. 
 *Biometrika* 37(1/2), 17-23. [10.2307/2332142](https://doi.org/10.2307/2332142)
 
-<a id="ref-9"></a>
-[9] Ord JK, Getis A (1995) 
-Local Spatial Autocorrelation Statistics: Distributional Issues and an Application. 
-*Geographical Analysis* 27, 286-306. [10.1111/j.1538-4632.1995.tb00912.x](https://doi.org/10.1111/j.1538-4632.1995.tb00912.x)
-
-<a id="ref-10"></a>
-[10] Danek T, Weglinska E, Zareba M (2022) 
-The influence of meteorological factors and terrain on air pollution concentration and migration: a geostatistical case study from Krakow, Poland. 
-*Scientific Reports* 12, 11050. [10.1038/s41598-022-15160-3](https://doi.org/10.1038/s41598-022-15160-3)
-
-<a id="ref-11"></a>
-[11] Bourdin S, Jeanne L, Nadou F, Noiret G (2021)
+<a id="ref-0"></a>
+[9] Bourdin S, Jeanne L, Nadou F, Noiret G (2021)
 Does lockdown work? A spatial analysis of the spread and concentration of Covid-19 in Italy.
 *Regional Studies* 55(7), 1182–1193. [10.1080/00343404.2021.1887471](https://doi.org/10.1080/00343404.2021.1887471)
 
-<a id="ref-12"></a>
-[12] Saffary T, Adegboye OA, Gayawan E, Elfaki F, Kuddus MA, Saffary R (2020) 
+<a id="ref-10"></a>
+[10] Saffary T, Adegboye OA, Gayawan E, Elfaki F, Kuddus MA, Saffary R (2020) 
 Analysis of COVID-19 Cases' Spatial Dependence in US Counties Reveals Health Inequalities.
 *Frontiers in Public Health* 8, 579190. [10.3389/fpubh.2020.579190](https://doi.org/10.3389/fpubh.2020.579190)
 
-<a id="ref-13"></a>
-[13] Wang Q, Dong W, Yang K, Ren Z, Huang D, Zhang P, Wang J (2021)
+<a id="ref-11"></a>
+[11] Wang Q, Dong W, Yang K, Ren Z, Huang D, Zhang P, Wang J (2021)
 Temporal and spatial analysis of COVID-19 transmission in China and its influencing factors.
 *International Journal of Infectious Diseases* 105, 675-685. [10.1016/j.ijid.2021.03.014](https://doi.org/10.1016/j.ijid.2021.03.014)
 
-<a id="ref-14"></a>
-[14] Wieland T (2020) 
+<a id="ref-12"></a>
+[12] Wieland T (2020) 
 Flatten the curve! Modeling SARS-CoV-2/COVID-19 growth in Germany at the county level. 
 *REGION*, 7(2), 43–83. [10.18335/region.v7i2.324](https://doi.org/10.18335/region.v7i2.324)

@@ -10,7 +10,7 @@ An exponential growth model is characterized by a constant relative growth rate 
 
 The exponential growth function is formalized as[<a href="#ref-4">4</a>][<a href="#ref-5">5</a>]:
 
-$$N_t = N_0 \cdot e^{r \cdot t}$$
+$$\frac{dC}{dt} = N_t = N_0 \cdot e^{r \cdot t}$$
 
 where $$N_t$$ is the number of [new infections](infections-indicators.md#new-infections-and-cumulative-infections) at time point $$t$$, $$t$$ is the time counter, and $$N_0$$ and $$r$$ are empirical parameters, with $$r$$ being the exponential growth rate per time unit (e.g., day, week) and $$N_0$$ being the start value (infections at time point 0).
 

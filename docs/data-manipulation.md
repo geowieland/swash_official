@@ -12,6 +12,8 @@ $$\hat{y}_t = y_{t_0} + \frac{t-t_0}{t_1-t_0} (y_{t_1}-y_{t_0})$$
 
 where $$y_{t_0}$$ and $$y_{t_1}$$ are the time points of the known observations, and $$\hat{y}_t$$ is the imputed value. This method assumes a linear change between the two observed values.
 
+In time series of infections, missing values ​​(NA) are often due to the fact that no cases of infection occurred (or became known) during the period in question. If the researcher knows that all missing cases are attributable to this, the missing values ​​can simply be replaced with 0.
+
 ## Handling zeros with log1p transformation 
 
 Non-positive values cannot always be processed in the same way as positive values. The occurrence of negative values in infections time series would indicate erroneous data (as negative infections are impossible). However, values equal to zero are realistic, for example, in cases without any (reported) infection. These values ​​pose a problem when the time series needs to be log-transformed (e.g., for the OLS estimation of an intrinsically linear model such as the [exponential growth model](exponential-growth.md)).
