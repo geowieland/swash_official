@@ -3,11 +3,11 @@
 **Author:** Thomas Wieland  
 **ORCID:** [0000-0001-5168-9846](https://orcid.org/0000-0001-5168-9846)  
 **EMail:** [geowieland@googlemail.com](geowieland@googlemail.com)  
-**Version:** 1.0.4 · 2026-11-29
+**Version:** 1.1.0 · 2026-12-12
 
 
 This handbook aims to provide an overview of the methods and models for the spatial analysis of epidemic spreads, 
-as implemented in my [`R` package `swash`](https://github.com/geowieland/swash_official). 
+as implemented in my `R` package [`swash`](https://github.com/geowieland/swash_official). 
 However, it is NOT intended as a documentation of the functions. 
 The Reference Manual [available on CRAN](https://cran.r-project.org/web/packages/swash/refman/swash.html) is intended for this purpose.
 
