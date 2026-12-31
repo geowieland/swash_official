@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.3
-# Last update: 2026-11-28 13:29
+# Version:     1.1.0
+# Last update: 2026-12-31 13:06
 # Copyright (c) 2026 Thomas Wieland
 #-------------------------------------------------------------------------------
 
@@ -130,7 +130,14 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     )
   )
   
+  # Class
   expect_s4_class(moran_incidence, "nbmatrix")
+  
+  # Value of Moran's I
+  expect_equal(
+    round(moran_incidence@moran$I_estimate, 4),
+    0.0364
+  )
   
   
   # Logistic growth
@@ -138,9 +145,22 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     growth(infpan_CH)
   )
   
+  # Summary
   expect_no_error(summary(CH_covidwave1_growth))
   
+  # Class
   expect_s4_class(CH_covidwave1_growth, "growthmodels")
+  
+  # Values of intrinsic growth rate
+  expect_true(
+    all(is.na(CH_covidwave1_growth@results$r_OLS) | CH_covidwave1_growth@results$r_OLS > 0),
+    info = "All values must be either NA or > 0."
+  )
+  
+  expect_true(
+    all(is.na(CH_covidwave1_growth@results$r_NLS) | CH_covidwave1_growth@results$r_NLS > 0),
+    info = "All values must be either NA or > 0."
+  )
   
   
   # Initial exponential growth
@@ -151,9 +171,33 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     )
   )
   
+  # Summary
   expect_no_error(summary(CH_covidwave1_initialgrowth_3weeks))
   
+  # Class
   expect_s4_class(CH_covidwave1_initialgrowth_3weeks, "growthmodels")
+  
+  # Values of exponential growth rate
+  expect_true(
+    all(is.na(CH_covidwave1_initialgrowth_3weeks@results$r_OLS) | CH_covidwave1_initialgrowth_3weeks@results$r_OLS >= 0),
+    info = "All values must be either NA or >= 0."
+  )
+  
+  expect_true(
+    all(is.na(CH_covidwave1_initialgrowth_3weeks@results$r_NLS) | CH_covidwave1_initialgrowth_3weeks@results$r_NLS >= 0),
+    info = "All values must be either NA or >= 0."
+  )
+  
+  # Values of basic reproduction number
+  expect_true(
+    all(is.na(CH_covidwave1_initialgrowth_3weeks@results$R_0_OLS) | CH_covidwave1_initialgrowth_3weeks@results$R_0_OLS > 0),
+    info = "All values must be either NA or > 0."
+  )
+  
+  expect_true(
+    all(is.na(CH_covidwave1_initialgrowth_3weeks@results$R_0_NLS) | CH_covidwave1_initialgrowth_3weeks@results$R_0_NLS > 0),
+    info = "All values must be either NA or > 0."
+  )
   
   
   # Hawkes process
@@ -161,9 +205,17 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     growth_hawkes(infpan_CH)
   )
   
+  # Summary
   expect_no_error(summary(CH_covidwave1_Hawkes))
   
+  # Class
   expect_s4_class(CH_covidwave1_Hawkes, "growthmodels")
+  
+  # Values of beta parameter (Decay)
+  expect_true(
+    all(is.na(CH_covidwave1_Hawkes@results$beta) | CH_covidwave1_Hawkes@results$beta > 0),
+    info = "All values must be either NA or > 0."
+  )
   
   
   # Breakpoints
@@ -171,11 +223,19 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     growth_breaks(infpan_CH)
   )
   
+  # Summary
   expect_no_error(summary(CH_covidwave1_breaks))
   
+  # Class
   expect_s4_class(CH_covidwave1_breaks, "growthmodels")
   
+  # Length of results data frame
+  expect_true(
+    nrow(CH_covidwave1_breaks@results) == 80,
+    info = "The data frame must have 80 rows."
+  )
   
+
   # Swash-Backwash model
   CH_covidwave1 <- expect_no_error(
     swash(
@@ -184,8 +244,10 @@ test_that("#1 Importing infections panel data as infpan instance and performing 
     )
   )
   
+  # Summary
   expect_no_error(summary(CH_covidwave1))
   
+  # Class
   expect_s4_class(CH_covidwave1, "sbm")
   
   
@@ -220,11 +282,16 @@ test_that("#2 Swash-Backwash Model including confidence intervals", {
     )
   )
   
+  # Spatial reproduction number
+  expect_equal(
+    round(CH_covidwave1@R_0A, 4),
+    1.007
+  )
+  
   # Summary
   expect_no_error(
     summary(CH_covidwave1)
   )
-  
   
   # Plot
   expect_no_error(
@@ -240,6 +307,12 @@ test_that("#2 Swash-Backwash Model including confidence intervals", {
     )
   )
   
+  # Class
+  expect_s4_class(
+    CH_covidwave1_confint, 
+    "sbm_ci"
+    )
+  
   # Summary of confidence intervals
   expect_no_error(
     summary(CH_covidwave1_confint)
@@ -248,6 +321,12 @@ test_that("#2 Swash-Backwash Model including confidence intervals", {
   # Plot of confidence intervals
   expect_no_error(
     plot(CH_covidwave1_confint)
+  )
+  
+  # Values of spatial reproduction number for each iteration
+  expect_true(
+    all(CH_covidwave1_confint@iterations$R_0A > 0),
+    info = "All values must be > 0."
   )
   
 })
@@ -278,6 +357,12 @@ test_that("#3 Testing logistic and exponential growth models", {
     )
   )
   
+  # Class
+  expect_s4_class(
+    loggrowth_ZH, 
+    "loggrowth"
+  )
+  
   # Summary
   expect_no_error(
     summary(loggrowth_ZH)
@@ -288,6 +373,12 @@ test_that("#3 Testing logistic and exponential growth models", {
     plot(loggrowth_ZH)
   )
   
+  # Value of inflection point
+  expect_true(
+    round(loggrowth_ZH@GrowthModel_OLS$t_ip, 0) == 41,
+    info = "Value must be ~41."
+  )
+  
   
   # Exponential growth model for the first 4 weeks
   expgrowth_ZH <- expect_no_error(
@@ -295,6 +386,12 @@ test_that("#3 Testing logistic and exponential growth models", {
       y = COVID19Cases_ZH$entries[1:28],
       t = COVID19Cases_ZH$datum[1:28]
     )
+  )
+  
+  # Class
+  expect_s4_class(
+    expgrowth_ZH, 
+    "expgrowth"
   )
   
   # Summary
@@ -314,6 +411,12 @@ test_that("#3 Testing logistic and exponential growth models", {
   
   expect_true(
     is.numeric(expgrowth_ZH@GrowthModel_NLS$exp_gr)
+  )
+  
+  # Value of basic reproduction number
+  expect_true(
+    round(expgrowth_ZH@GrowthModel_NLS$R0, 4) == 1.4644,
+    info = "Value must be ~1.4644."
   )
   
 })
@@ -349,7 +452,6 @@ test_that("#4 Testing nbmatrix spatial statistics", {
     )
   )
 
-  
   # Plot population
   expect_no_error(
     plot(
@@ -379,7 +481,13 @@ test_that("#4 Testing nbmatrix spatial statistics", {
       verbose = TRUE
     )
   )
-
+  
+  # Value of Moran's I
+  expect_true(
+    round(Corona_SpatialStatistics@moran$I_estimate, 4) == 0.4474,
+    info = "Value must be ~0.4474."
+  )
+  
   
   # Summary
   expect_no_error(
@@ -395,6 +503,11 @@ test_that("#4 Testing nbmatrix spatial statistics", {
     )
   )
   
+  # Value of Getis-Ord statistic
+  expect_true(
+    round(Corona_SpatialStatistics@getisord$G_estimate, 4) == 0.0033,
+    info = "Value must be ~0.0033."
+  )
   
   # Summary
   expect_no_error(
@@ -459,6 +572,12 @@ test_that("#5 Testing breakpoints and Hawkes growth models", {
       ln = TRUE,
       verbose = TRUE
     )
+  )
+  
+  # No. of breakpoints
+  expect_true(
+    nrow(breakpoints_infections@GrowthModel_OLS$segments_models_df) == 4,
+    info = "No. of df rows (=no. of breakpoints) must be equal to 4."
   )
   
   # Summary of breakpoints
