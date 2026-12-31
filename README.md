@@ -43,8 +43,8 @@ Thomas Wieland [ORCID](https://orcid.org/0000-0001-5168-9846) [EMail](mailto:geo
 
 ## Documentation
 
-- [Methodological handbook (GitHub Pages)](https://geowieland.github.io/swash_official/)
-- [Reference manual (CRAN)](https://cran.r-project.org/package=swash)
+- Methodological handbook: [GitHub Pages](https://geowieland.github.io/swash_official/)
+- Reference manual: [CRAN](https://cran.r-project.org/package=swash)
 
 ## Citation
 
@@ -88,6 +88,8 @@ When applied to `infpan` instances, the analysis functions return instances of s
 `infpan` objects and all objects resulting from the functions mentioned above have `summary()` and `plot()` methods.
 All mentioned functions may be used stand-alone as well (e.g., `exponential_growth()`, or `swash_backwash()`).
 Every change (e.g., the calculation of a new indicator) within an object is tracked with a timestamp.
+
+See the [NEWS](NEWS.md) for a detailed overview of changes in each release.
 
 
 ## Examples
@@ -198,7 +200,7 @@ summary(CH_covidwave1)
 # Summary of Swash-Backwash Model
 ```
 
-See the /examples directory for usage examples of most of the included functions.
+See the [/examples directory](https://github.com/geowieland/swash_official/tree/main/examples) for usage examples of most of the included functions.
 
 
 ## Literature
