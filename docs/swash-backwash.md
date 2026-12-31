@@ -23,7 +23,7 @@ $$\bar{t}_{LE} = \frac{1}{J_{LE}} \sum_{t=1}^T t \cdot n_{t,LE}$$
 
 $$\bar{t}_{FE} = \frac{1}{J_{FE}} \sum_{t=1}^T t \cdot n_{t,FE}$$
 
-where $$\bar{t}_{LE}$$ and $$\bar{t}_{LE}$$ are time-weighted arithmetic means, which represent the average time of arrival and departure of the epidemic wave across the regions, and $$n_{t,LE}$$ and $$n_{t,FE}$$ is the number of regions whose leading edge and following edge, respectively, occurred in time period $$t$$.
+where $$\bar{t}_{LE}$$ and $$\bar{t}_{FE}$$ are time-weighted arithmetic means, which represent the average time of arrival and departure of the epidemic wave across the regions, and $$n_{t,LE}$$ and $$n_{t,FE}$$ is the number of regions whose leading edge and following edge, respectively, occurred in time period $$t$$.
 
 An initial measure of the rate of spatial spread is the difference between the two:
 
@@ -52,9 +52,9 @@ where $$R_{0A}$$ is the spatial reproduction number.
 Bootstrap inference for the SBM results may be generated as follows:
 
 1. Define a [significance level](https://en.wikipedia.org/wiki/Statistical_significance) $$\alpha$$, e.g., $$\alpha = 0.05$$ 
-2. Define a number of $$B$$ bootstrap samples and the sample size $$n$$, more precisely: the proportion $$s$$ of of the $$J$$ regions which is to be drawn from the original dataset (e.g., 0.8), which leads to $$n = s \cdot J \cdot T$$ (entity-based bootstrap sampling)
-3. Draw $$B$$ samples  (with replacement), each consisting of $$s \cdot J$$ regions, from the original data and, for each of these, calculate the SBM (see above)
-4. For the SBM parameter(s) (e.g., $$R_{0A}$$), calculate the $$\frac{\alpha}{2}$$ and $$1-\frac{\alpha}{2}$$ percentiles from the bootstrap distribution, which represent the $$1 - \alpha \cdot 100$$ confidence intervals
+2. Define a number of $$B$$ bootstrap replications and the sample size $$n$$, more precisely: the proportion $$s$$ of of the $$J$$ regions which is to be drawn from the original dataset (e.g., 0.8), which leads to $$n = s \cdot J \cdot T$$ (entity-based bootstrap sampling)
+3. Draw $$B$$ samples (with replacement), each consisting of $$s \cdot J$$ regions, from the original data and, for each of these, calculate the SBM (see above)
+4. For the SBM parameter(s) (e.g., $$R_{0A}$$), calculate the $$\frac{\alpha}{2}$$ and $$1-\frac{\alpha}{2}$$ percentiles from the bootstrap distribution, which represent the $$100 \cdot (1 - \alpha)$$ confidence intervals
 
 ## Nonparametric test for differences between two countries
 
@@ -66,7 +66,7 @@ Suppose we have two (meaningfully comparable) countries, $$A$$ and $$B$$, experi
 2. Define a number of $$B$$ bootstrap samples ($$b = 1,2,...,B$$) and the proportion $$s$$ of of the $$J_A$$ and $$J_B$$ regions which is to be drawn from the original dataset (e.g., 0.8), which leads to $$n_A = s \cdot J_A \cdot T$$ and $$n_B = s \cdot J_B \cdot T$$
 3. Draw $$B$$ samples (with replacement) from countries $$A$$ and $$B$$, respectively, each consisting of $$s \cdot J_A$$ and $$s \cdot J_B$$ regions, respectively, from the original data and, for each of these, calculate the SBM (see above)
 4. Combine the two arrays $$\hat{\theta}^{*}_{A,b}$$ and $$\hat{\theta}^{*}_{B,b}$$ and calculate the difference between the estimators: $$D_b^* = \hat{\theta}^{*}_{A,b} - \hat{\theta}^{*}_{B,b}$$
-5. Calculate the $$\frac{\alpha}{2}$$ and $$1 - \frac{\alpha}{2}$$ percentiles from the distribution of $$D_b^*$$, which represent the $$1 - \alpha \cdot 100$$ confidence intervals of $$D_b^*$$  
+5. Calculate the $$\frac{\alpha}{2}$$ and $$1 - \frac{\alpha}{2}$$ percentiles from the distribution of $$D_b^*$$, which represent the $$100 \cdot (1 - \alpha)$$ confidence intervals of $$D_b^*$$  
 
 If both percentiles are below or above zero, we may interpret the difference in parameter $$\hat{\theta}^{*}$$ between the countries as significant at the level of $$\alpha$$.
 
