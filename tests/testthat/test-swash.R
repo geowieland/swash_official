@@ -4,8 +4,8 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.1.0
-# Last update: 2026-12-31 13:06
+# Version:     1.1.1
+# Last update: 2026-12-31 14:33
 # Copyright (c) 2026 Thomas Wieland
 #-------------------------------------------------------------------------------
 
@@ -417,6 +417,32 @@ test_that("#3 Testing logistic and exponential growth models", {
   expect_true(
     round(expgrowth_ZH@GrowthModel_NLS$R0, 4) == 1.4644,
     info = "Value must be ~1.4644."
+  )
+  
+  
+  # Generalized growth model for the first 4 weeks
+  gengrowth_ZH <- expect_no_error(
+    generalized_growth(
+      y = COVID19Cases_ZH$entries[1:28], 
+      t = COVID19Cases_ZH$datum[1:28] 
+    )
+  )
+  
+  # Summary
+  expect_no_error(
+    summary(gengrowth_ZH)
+  )
+  # Summary of generalized growth model
+  
+  # Plot
+  expect_no_error(
+    plot(gengrowth_ZH)
+  )
+  
+  # Value of growth deceleration parameter
+  expect_true(
+    round(gengrowth_ZH@GrowthModel_NLS$p, 4) == 0.5318,
+    info = "Value must be ~0.5318."
   )
   
 })
