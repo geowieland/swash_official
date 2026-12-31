@@ -40,7 +40,7 @@ compare_countries(
      Proportion of regions included in each sample (default: 0.8)
 }
   \item{alpha}{
-     Significance level \eqn{\alpha} for 1-\eqn{\alpha}*100 confidence intervals (default: 0.05)
+     Significance level \eqn{\alpha} for 100*(1-\eqn{\alpha}) confidence intervals (default: 0.05)
 }
   \item{replace}{
      Resampling with replacement (\code{TRUE} or \code{FALSE}, default: \code{TRUE} = bootstrap resampling)
