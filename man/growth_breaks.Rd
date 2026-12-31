@@ -31,7 +31,7 @@ growth_breaks(
      Numeric constant to be added to y if zero values occur
 }
   \item{alpha}{
-     Significance level \eqn{\alpha} for 1-\eqn{\alpha}*100 confidence intervals
+     Significance level \eqn{\alpha} for 100*(1-\eqn{\alpha}) confidence intervals
 }
   \item{verbose}{
      \code{bool} argument which indicates whether progress messages are displayed

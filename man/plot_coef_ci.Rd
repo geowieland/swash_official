@@ -59,7 +59,7 @@ plot_coef_ci(
      \code{bool} value which indicates whether the colors are found automatically based on coef and CI values
 }
    \item{alpha}{
-     Significance level \eqn{\alpha} for 1-\eqn{\alpha}*100 confidence intervals
+     Significance level \eqn{\alpha} for 100*(1-\eqn{\alpha}) confidence intervals
 }
    \item{set_estimate_colors}{
      Colors for point estimates (significant negative, not significant, significant positive)
