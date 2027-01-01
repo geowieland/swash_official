@@ -2,7 +2,7 @@
 
 ## Background
 
-Spatial analysis often involves studying how geographical units (e.g., countries, regions, municipalities, or districts) are related to one another. Unlike conventional statistical analysis, spatial analysis accounts for the possibility that observations in nearby locations may be *spatially dependent*. This phenomenon is commonly referred to as [spatial autocorrelation](autocorrelation-cluster.md#spatial-autocorrelation). To represent spatial relationships between geographical units mathematically, a *neighborhood matrix* is constructed. This matrix identifies which units are considered neighbors and provides the basis for defining a *spatial weights matrix*[<a href="#ref-1">1</a>][<a href="#ref-2">2</a>].
+Spatial analysis often involves studying how geographical units (e.g., countries, regions, municipalities, or districts) are related to one another. Unlike conventional statistical analysis, spatial analysis accounts for the possibility that observations in nearby locations may be *spatially dependent*. This phenomenon is commonly referred to as [spatial autocorrelation](autocorrelation-cluster-global.md#spatial-autocorrelation). To represent spatial relationships between geographical units mathematically, a *neighborhood matrix* is constructed. This matrix identifies which units are considered neighbors and provides the basis for defining a *spatial weights matrix*[<a href="#ref-1">1</a>][<a href="#ref-2">2</a>].
 
 ## Neighborhood matrix
 
@@ -24,7 +24,7 @@ Neighborhood relationships can be defined using different criteria, such as geog
 
 ## Spatial weights matrix
 
-A spatial weights matrix $$W$$ formalizes the spatial relationships between geographical units by assigning weights to neighboring units. It is derived from the neighborhood matrix and is used in spatial statistical methods, for example, in the calculation of [spatial autocorrelation statistics](autocorrelation-cluster.md) such as [Moran's I](autocorrelation-cluster.md#morans-i).
+A spatial weights matrix $$W$$ formalizes the spatial relationships between geographical units by assigning weights to neighboring units. It is derived from the neighborhood matrix and is used in spatial statistical methods, for example, in the calculation of [spatial autocorrelation statistics](autocorrelation-cluster-global.md) such as [Moran's I](autocorrelation-cluster-global.md#morans-i).
 
 For binary contiguity-based weights, the spatial weights matrix is initially defined as[<a href="#ref-2">2</a>][<a href="#ref-3">3</a>]:
 
