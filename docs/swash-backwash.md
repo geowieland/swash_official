@@ -72,7 +72,7 @@ If both percentiles are below or above zero, we may interpret the difference in 
 
 ## Further notes
 
-Several historical outbreaks have already been analyzed using this model[<a href="#ref-1">1</a>][<a href="#ref-2">2</a>]. The model was also used for a comparative analysis of the spatial spread rates of different SARS-CoV-2 variants[<a href="#ref-3">3</a>].
+Several historical outbreaks have already been analyzed using this model[<a href="#ref-1">1</a>][<a href="#ref-2">2</a>][<a href="#ref-9">9</a>]. The model was also used for a comparative analysis of the spatial spread rates of different SARS-CoV-2 variants[<a href="#ref-3">3</a>].
 
 ## References
 
@@ -116,3 +116,8 @@ What Teachers Should Know About the Bootstrap: Resampling in the Undergraduate S
 [8] Çetinkaya-Rundel M, Hardin J (2026)
 *Introduction to Modern Statistics*. Second Edition.
 https://openintrostat.github.io/ims/
+
+<a id="ref-9"></a>
+[9] Smallman-Raynor MR, Cliff AD (2014)
+Abrupt transition to heightened poliomyelitis epidemicity in England and Wales, 1947–1957, associated with a pronounced increase in the geographical rate of disease propagation.
+*Epidemiology and Infection* 142(3), 577–591. [10.1017/S0950268813001441](https://doi.org/10.1017/S0950268813001441)

@@ -2,8 +2,8 @@
 
 **Author:** Thomas Wieland  
 **ORCID:** [0000-0001-5168-9846](https://orcid.org/0000-0001-5168-9846)  
-**EMail:** [geowieland@googlemail.com](geowieland@googlemail.com)  
-**Version:** 1.1.2 · 2027-01-01
+**EMail:** [geowieland@googlemail.com](mailto:geowieland@googlemail.com)  
+**Version:** 1.1.3 · 2027-01-01
 
 
 This handbook aims to provide an overview of the methods and models for the spatial analysis of epidemic spreads, 
