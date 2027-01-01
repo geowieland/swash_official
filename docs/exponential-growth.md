@@ -24,7 +24,7 @@ and
 
 $$T_d = \frac{\ln{2}}{r}$$
 
-where $$R_0$$ is the basic reproduction number, $$T_d$$ is the doubling time, $$T_g$$ is the [*generation time*](https://en.wikipedia.org/wiki/Generation_time), and $$r$$ is the exponential growth rate ($$r>0$$) per time unit (e.g., day, week).
+where $$R_0$$ is the basic reproduction number, $$T_d$$ is the doubling time, $$T_g$$ is the assumed [*generation time*](https://en.wikipedia.org/wiki/Generation_time), and $$r$$ is the exponential growth rate ($$r>0$$) per time unit (e.g., day, week).
 
 ## Empirical parametrization
 
@@ -42,9 +42,9 @@ The exponential growth model for infections is used to analyze the *initial* pha
 
 The exponential growth model is also utilized to identify differences in regional growth rates within a country or an area which is exposed to an epidemic spread[<a href="#ref-8">8</a>][<a href="#ref-9">9</a>][<a href="#ref-10">10</a>].
 
-In the given context, the generation time describes the time span between the moment a person becomes infected and the moment that person infects another individual. It is frequently specified as a distribution[<a href="#ref-11">11</a>].
+In the given context, the generation time describes the time span between the moment a person becomes infected and the moment that person infects another individual. It may also be specified as a distribution[<a href="#ref-11">11</a>].
 
-$$R_0$$ and $$T_g$$ can only be meaningfully calculated when $$r > 0$$. However, if $$r < 0$$ (exponential decay), then the doubling time corresponds to the *halving time* (or *half-life*), when it is calculated using $$|r|$$ instead of $$r$$[<a href="#ref-12">12</a>].
+$$R_0$$ and $$T_d$$ can only be meaningfully calculated when $$r > 0$$. However, if $$r < 0$$ (exponential decay), then the doubling time corresponds to the *halving time* (or *half-life*), when it is calculated using $$|r|$$ instead of $$r$$[<a href="#ref-12">12</a>].
 
 ## References
 

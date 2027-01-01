@@ -18,7 +18,7 @@ A structural change in the time series occurs when, from a given time point $$t_
 
 The Bai-Perron algorithm functions differently from the Chow test and also serves a different purpose: In the absence of a hypothesis, it may be used to identify one or more structural breaks within a time-series model as described above[<a href="#ref-1">1</a>][<a href="#ref-4">4</a>]. 
 
-The detection and dating of structural breaks within a time series includes following the subsequent steps[<a href="#ref-1">1</a>][<a href="#ref-4">4</a>][<a href="#ref-5">5</a>]:
+The detection and dating of structural breaks within a time series involves the following steps[<a href="#ref-1">1</a>][<a href="#ref-4">4</a>][<a href="#ref-5">5</a>]:
 
 1. The regression model is specified based on the full time series, assuming constant regression coefficients over the entire observation period. This model serves as the reference specification against which potential structural changes are evaluated.
 2. Potential structural breaks are identified using statistical tests, including fluctuation tests (recursive estimation tests) and F-statistics. These tests assess whether the regression coefficients remain stable over time or whether allowing for structural changes significantly improves the model fit.
@@ -30,7 +30,7 @@ Consequently, the original time series is divided into $$S$$ distinct segments (
 
 $$y_t = \alpha_s + \beta_s \cdot t + \epsilon_t$$
 
-where $$\alpha_s$$ and $$\beta_s$$ are the regression coefficents of model segment $$s$$. 
+where $$\alpha_s$$ and $$\beta_s$$ are the regression coefficients of model segment $$s$$. 
 
 If, for example, in segment $$s =1$$, the slope $$\beta_1$$ is positive and in segment $$s = 2$$, the slope $$\beta_2$$ is negative, then $$y_t$$ increases in segment 1 and declines in segment 2.
 
@@ -38,7 +38,7 @@ For the sake of simplicity, the examples presented above use a linear regression
 
 $$\ln{N_t} = \ln{\hat{N}_{0_s}} + \hat{r}_s \cdot t + \ln{\epsilon_t}$$
 
-where $$N_t$$ is the number of [new infections](infections-indicators.md#new-infections-and-cumulative-infections) at time point $$t$$, and $$\hat{N}_{0_s}$$ and $$\hat{r}_s$$ are the regression coefficents of model segment $$s$$.
+where $$N_t$$ is the number of [new infections](infections-indicators.md#new-infections-and-cumulative-infections) at time point $$t$$, and $$\hat{N}_{0_s}$$ and $$\hat{r}_s$$ are the regression coefficients of model segment $$s$$.
 
 ## Further notes
 

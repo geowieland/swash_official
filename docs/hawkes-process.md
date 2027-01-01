@@ -12,7 +12,7 @@ The conditional intensity function of a Hawkes process with an exponential kerne
 
 $$\lambda(t_i) = \mu + \alpha \cdot \sum_{j=1}^{i-1} y_j \cdot e^{\left(-\beta(t_i-t_j)\right)}$$
 
-where $$\lambda(t_i)$$ denotes the conditional intensity of the event under study at time point $$t_i$$, $$y_j$$ is the number of events under study occurring at time point $$j$$ ($$j < t$$), $$t_i$$ and $$t_j$$ are time points $$t$$ and $$j$$, respectively, $$\mu$$ is the background intensity, $$\alpha$$ is the excitation parameter, and $$\beta$$ is the decay parameter. 
+where $$\lambda(t_i)$$ denotes the conditional intensity of the event under study at time point $$t_i$$, $$y_j$$ is the number of events under study occurring at time point $$j$$ ($$j < i$$), $$t_i$$ and $$t_j$$ are time points $$t$$ and $$j$$, respectively, $$\mu$$ is the background intensity, $$\alpha$$ is the excitation parameter, and $$\beta$$ is the decay parameter. 
 
 When the Hawkes process is applied to the growth of new infections, the parameters are to be interpreted as follows[<a href="#ref-3">3</a>][<a href="#ref-4">4</a>][<a href="#ref-5">5</a>]: 
 - *Background rate* $$\mu$$: equals the contribution to the intensity from *exogenous* sources, which means that it is independent from the self-exciting process, e.g., external importations of the infectious disease.

@@ -16,7 +16,7 @@ where $$C_t$$ is the number of cumulative infections at time point $$t$$, $$t$$ 
 
 The first derivative (infection rate) equals:
 
-$$\frac{dC}{dt} = N_t = r \cdot C \cdot \Bigl(1-\frac{C_t}{S} \Bigr)$$
+$$\frac{dC_t}{dt} = N_t = r \cdot C_t \cdot \Bigl(1-\frac{C_t}{S} \Bigr)$$
 
 The inflection point of the logistic curve is, dependent on the saturation value, equal to
 
@@ -24,7 +24,7 @@ $$ip = \frac{S}{2}$$
 
 at time
 
-$$t_{ip} = \frac{\ln \frac{C_0}{C_t-C_0}}{r \cdot S}$$
+$$t_{ip} = \frac{\ln\left(\frac{S-C_0}{C_0}\right)}{r \cdot S}$$
 
 where $$ip$$ is the number of cumulative infections at the inflection point, $$t_{ip}$$ is the time point of the inflection point.
 
@@ -38,11 +38,11 @@ Source: [<a href="#ref-3">3</a>]
 
 The logistic growth model may be estimated using [Nonlinear Least Squares](https://en.wikipedia.org/wiki/Non-linear_least_squares), given empirical data on cumulative infections (e.g., per day or per week). As an *intrinsically linear model*, the logistic equation may be linearized and estimated using [Ordinary Least Squares](https://en.wikipedia.org/wiki/Ordinary_least_squares), provided that the saturation value is known[<a href="#ref-3">3</a>][<a href="#ref-5">5</a>][<a href="#ref-6">6</a>]:
 
-$$y_t^* = ln (\frac{1}{C_t}-\frac{1}{S}) = ln (\frac{S-C_0}{S \cdot C_0}) - r \cdot S \cdot t $$
+$$y_t^* = \ln (\frac{1}{C_t}-\frac{1}{S}) = ln (\frac{S-C_0}{S \cdot C_0}) - r \cdot S \cdot t $$
 
 $$\hat{y}_t^* = \hat{a} + \hat{b} \cdot t$$
 
-where $$\hat{y}_t^*$$ is the expected value of the transformed dependent variable, and $$a$$ and $$b$$ are the estimates (intercept and slope) of the linear regression model.
+where $$\hat{y}_t^*$$ is the expected value of the transformed dependent variable, and $$\hat{a}$$ and $$\hat{b}$$ are the estimates (intercept and slope) of the linear regression model.
 
 The estimates of the logistic function may be calculated from the linear regression estimates:
 
@@ -64,9 +64,9 @@ Assuming that the saturation value is also to be estimated, the following estima
 
 ## Further notes
 
-Since the saturation value - which is, the (mathematically unattainable) final value of an infection wave - can (or must) be estimated, the logistic growth model is also used to forecast the final epidemic size. It should be noted, however, that these estimates can fluctuate significantly with each additional data point, and that the saturation value is particularly problematic to determine when the inflection point of the function has not been reached[<a href="#ref-7">7</a>][<a href="#ref-8">8</a>][<a href="#ref-9">9</a>].
+Since the saturation value - which is the (mathematically unattainable) final value of an infection wave - can (or must) be estimated, the logistic growth model is also used to forecast the final epidemic size. It should be noted, however, that these estimates can fluctuate significantly with each additional data point, and that the saturation value is particularly problematic to determine when the inflection point of the function has not been reached[<a href="#ref-7">7</a>][<a href="#ref-8">8</a>][<a href="#ref-9">9</a>].
 
-The inflection point of the logistic curve corresponds to the highest infection rate - that is, the peak of infections — after which the infection rate begins to decline (see above). Consequently, determining this inflection point analytically allows for a retrospective analysis of an entire wave of infections, revealing when that wave was "broken". During the COVID-19 pandemic, several studies were published that compared these inflection points at the national[<a href="#ref-10">10</a>][<a href="#ref-11">11</a>][<a href="#ref-12">12</a>] or regional level[<a href="#ref-3">3</a>] in order to draw conclusions about the effectiveness of lockdowns. Similarly, there are several studies on COVID-19 that use logistic growth models to estimate intrinsic growth rates and compare them across different regions within a country[<a href="#ref-3">3</a>][<a href="#ref-13">13</a>].
+The inflection point of the logistic curve corresponds to the highest infection rate — that is, the "peak" of infections — after which the infection rate begins to decline (see above). Consequently, determining this inflection point analytically allows for a retrospective analysis of an entire wave of infections, revealing when that wave was "broken". During the COVID-19 pandemic, several studies were published that compared these inflection points at the national[<a href="#ref-10">10</a>][<a href="#ref-11">11</a>][<a href="#ref-12">12</a>] or regional level[<a href="#ref-3">3</a>] in order to draw conclusions about the effectiveness of lockdowns. Similarly, there are several studies on COVID-19 that use logistic growth models to estimate intrinsic growth rates and compare them across different regions within a country[<a href="#ref-3">3</a>][<a href="#ref-13">13</a>].
 
 The logistic growth model is the most common within an entire family of models that describe growth with a saturation effect. This family also includes, for example, the *Gompertz model* and the *Richards model*[<a href="#ref-4">4</a>].
 
