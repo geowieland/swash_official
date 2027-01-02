@@ -5,9 +5,9 @@
 # Author:      Thomas Wieland
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.1.1
-# Last update: 2026-12-12 12:22
-# Copyright (c) 2021-2026 Thomas Wieland
+# Version:     2.1.2
+# Last update: 2027-01-01 14:07
+# Copyright (c) 2021-2027 Thomas Wieland
 #---------------------------------------------------------------
 
 
@@ -1787,12 +1787,12 @@ setMethod(
         "first", 
         "last", 
         "intercept", 
-        "intercept_CI25", 
-        "intercept_CI975", 
+        "intercept_CI_lower", 
+        "intercept_CI_upper", 
         "intercept_p", 
         "slope", 
-        "slope_CI25", 
-        "slope_CI975", 
+        "slope_CI_lower", 
+        "slope_CI_upper", 
         "slope_p",
         "SQR",
         "SAR",
@@ -1876,12 +1876,12 @@ setMethod(
         "first", 
         "last", 
         "intercept", 
-        "intercept_CI25", 
-        "intercept_CI975", 
+        "intercept_CI_lower", 
+        "intercept_CI_upper", 
         "intercept_p", 
         "slope", 
-        "slope_CI25", 
-        "slope_CI975", 
+        "slope_CI_lower", 
+        "slope_CI_upper", 
         "slope_p",
         "SQR",
         "SAR",

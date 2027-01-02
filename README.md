@@ -50,7 +50,7 @@ Thomas Wieland [ORCID](https://orcid.org/0000-0001-5168-9846) [EMail](mailto:geo
 
 If you use this software, please cite:
 
-Wieland, T. (2026). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
+Wieland, T. (2027). swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data (Version 3.1.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18652150
 
 
 ## Installation
@@ -99,7 +99,7 @@ data(COVID19Cases_geoRegion)
 # Get SWISS COVID19 cases at NUTS 3 level
 
 COVID19Cases_geoRegion <-
-  COVID19Cases_geoRegion[!COVID19Cases_geoRegion$geoRegion \%in\% c("CH", "CHFL"),]
+  COVID19Cases_geoRegion[!COVID19Cases_geoRegion$geoRegion %in% c("CH", "CHFL"),]
 # Exclude CH = Switzerland total and CHFL = Switzerland and Liechtenstein total
 
 COVID19Cases_geoRegion <- 
@@ -289,3 +289,4 @@ prior to the widespread public availability of generative AI tools such as `Chat
 Such applications were not accessible to the author at that time.
 The methodological handbook and the reference manual were written without the use of AI tools. 
 In the methodological handbook, `ChatGPT`, running with `GPT-6 Luna` (by OpenAI), was used to construct the template for the default HTML layout.
+The `GitHub Copilot Chat` in `Microsoft Visual Studio Code`, running with `GPT-6 Luna` (by OpenAI), was used for the correction of the reference manual.

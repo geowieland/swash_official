@@ -41,7 +41,7 @@ Based on the calculated \eqn{z}-scores and their \eqn{p}-values, the analysis id
 regions with high or low values tend to form spatial clusters.
 A typical application is, for example, investigating whether high or low incidence of infectious diseases 
 is spatially clustered, that is, identifying hotspots and/or coldspots.
-This function internally uses \code{sfdep::local_gstar_perm.test} for calculation (see the corresponding documentation).
+This function internally uses \code{sfdep::local_gstar_perm} for calculation (see the corresponding documentation).
 The results are written in the \code{nbmatrix} instance and displayed in the summary.
 }
 

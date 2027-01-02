@@ -4,9 +4,9 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.4
-# Last update: 2026-11-15 19:32
-# Copyright (c) 2022-2026 Thomas Wieland
+# Version:     1.0.5
+# Last update: 2027-01-02 12:35
+# Copyright (c) 2022-2027 Thomas Wieland
 #---------------------------------------------------------------
 
 
@@ -476,6 +476,9 @@ binary_metrics <- function(
     }
   }
 
+  if(nrow(observed_expected) == 0) {
+    stop("No complete cases available")
+  }
   if (!all(observed %in% c(0,1)) || !all(expected %in% c(0,1))) {
     stop("Observed and/or expected values are not binary")
   }

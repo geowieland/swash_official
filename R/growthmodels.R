@@ -3,12 +3,12 @@
 # Purpose:     Logistic and exponential growth model
 #              and Hawkes process
 #              Functions, classes and corresponding methods
-# Author:      Thomas Wieland 
+# Author:      Thomas Wieland
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     2.2.0
-# Last update: 2026-11-22 14:17
-# Copyright (c) 2020-2026 Thomas Wieland
+# Version:     2.2.1
+# Last update: 2027-01-01 14:05
+# Copyright (c) 2020-2027 Thomas Wieland
 #---------------------------------------------------------------
 
 
@@ -1480,7 +1480,7 @@ exponential_growth <-
     
     linexpmodel <- lm(log_y ~ t)
     
-    y_0 <- linexpmodel$coefficients[1]
+    y_0 <- exp(linexpmodel$coefficients[1])
     
     exp_gr <- linexpmodel$coefficients[2]
     
@@ -2044,7 +2044,7 @@ logistic_growth <-
     
     r <- -m/S
     
-    y_0 <- S/(1+S*exp(m*t[1]+b))
+    y_0 <- S/(1+S*exp(b))
     
     ip <- S/2
     c <- -log (y_0/(S-y_0))
@@ -2239,20 +2239,26 @@ hawkes_growth <-
     if(isTRUE(verbose)) {
       cat("Performing log-likelihood estimation ... ")
     }
-    
-    
+        
     loglik <-
       function(par) {
-        
+
         mu <- par[1]
         alpha <- par[2]
         beta <- par[3]
-        
-        lambda <- sapply(t, function(t)
-          mu + sum(alpha * exp(-beta * (t - 1:(t-1))) * y[1:(t-1)])
-        )
-        
-        -sum(dpois(y, lambda, log=TRUE))
+
+        lambda <- vapply(seq_along(t), function(i) {
+          if (i == 1L) {
+            mu
+          } else {
+            previous <- seq_len(i - 1L)
+            mu + sum(
+              alpha * exp(-beta * (t[i] - t[previous])) * y[previous]
+            )
+          }
+        }, numeric(1))
+
+        -sum(dpois(y, lambda, log = TRUE))
       }
     
     fit <-
@@ -2544,12 +2550,12 @@ breaks_growth <-
         "first", 
         "last", 
         "intercept", 
-        "intercept_CI25", 
-        "intercept_CI975", 
+        "intercept_CI_lower", 
+        "intercept_CI_upper", 
         "intercept_p", 
         "slope", 
-        "slope_CI25", 
-        "slope_CI975", 
+        "slope_CI_lower", 
+        "slope_CI_upper", 
         "slope_p",
         "SQR",
         "SAR",
