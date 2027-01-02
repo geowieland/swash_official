@@ -1,3 +1,18 @@
+# swash 3.1.2
+
+## Bugfixes
+- Fixed a time-origin bug in the OLS estimates of the initial value and inflection time in `logistic_growth()`
+- Fixed a bug concerning the OLS estimates of the initial value in `exponential_growth()`
+- Fixed estimation bug in `hawkes_growth()`
+- Correct column naming of CI data in `breaks_growth()` and `growth_breaks(infpan)`
+- Helper function `binary_metrics()` now treats completely missing cases correctly (Error message)
+- Corrections in reference manual
+
+## Other
+- Extension of `testthat` test script to include verification of statistical results
+- Package checks and tests performed using `R` 4.6.2
+
+
 # swash 3.1.1
 
 ## Bugfixes

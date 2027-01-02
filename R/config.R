@@ -4,9 +4,9 @@
 # Author:      Thomas Wieland 
 #              ORCID: 0000-0001-5168-9846
 #              mail: geowieland@googlemail.com
-# Version:     1.0.5
-# Last update: 2026-12-12 12:26
-# Copyright (c) 2025-2026 Thomas Wieland
+# Version:     1.0.6
+# Last update: 2027-01-02 12:51
+# Copyright (c) 2025-2027 Thomas Wieland
 #---------------------------------------------------------------
 
 
@@ -21,7 +21,7 @@ library(lubridate)
 
 # Package name and version:
 package_name <- "swash"
-swash_package_version <- "3.1.1"
+swash_package_version <- "3.1.2"
 package_title <- "swash: Health Geography Toolbox for Model-Based Analysis of Infections Panel Data"
 
 # Class description texts:

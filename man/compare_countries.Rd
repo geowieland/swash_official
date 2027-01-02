@@ -28,13 +28,13 @@ compare_countries(
      A \code{sbm} object for country 2
 }
   \item{country_names}{
-     \code{list} with user-given country names (two entries)
+     \code{character} vector with user-given country names (two entries)
 }
   \item{indicator}{
-     \code{character}, indicator to be analyzed (\code{"S_A"}, \code{"I_A"}, \code{"R_A"}, \code{"t_LE"}, \code{"t_LE"}, or \code{"R_0A"} (default and recommended: \code{"R_0A"}))
+     \code{character}, indicator to be analyzed (\code{"S_A"}, \code{"I_A"}, \code{"R_A"}, \code{"t_LE"}, \code{"t_FE"}, or \code{"R_0A"} (default and recommended: \code{"R_0A"}))
 }
   \item{iterations}{
-     Number of iterations for resampling (default: 100)
+     Number of iterations for resampling (default: 20)
 }
   \item{samples_ratio}{
      Proportion of regions included in each sample (default: 0.8)
@@ -49,7 +49,7 @@ compare_countries(
 
 \details{
 The combination of the Swash-Backwash Model and bootstrap resampling allows the estimation of mean differences of a user-specified 
-model parameter (e.g., spatial reproduction number \eqn{R_{OA}}) between two countries. 
+model parameter (e.g., spatial reproduction number \eqn{R_{0A}}) between two countries. 
 This makes it possible to check whether the spatial spread velocity of a communicable disease is significantly different
 in one country than in another country. Since the initial data in the Swash-Backwash Model should be balanced, 
 \emph{entity-based bootstrap sampling} is carried out in the \code{compare_countries()} function.
@@ -64,6 +64,11 @@ and also calculates \eqn{\alpha} confidence intervals for this.
 \note{
   See the \href{https://geowieland.github.io/swash_official/swash-backwash.html}{Swash-Backwash Model page} in the
   \href{https://geowieland.github.io/swash_official/}{\code{swash} methodological handbook} for details.
+  
+  Please note that the algorithm covered by this function is named for its ability to compare the spread between two countries. 
+  However, such geographical comparison is not limited to this level of aggregation; other spatial levels can be used just as well 
+  (e.g., countries within the European Union). 
+  Furthermore, it is equally possible to analyze the spread of different pathogens within the same country.
 }
 
 \value{
@@ -107,9 +112,11 @@ Spatial growth rate of emerging SARS-CoV-2 lineages in England, September 2020-D
 \author{
 Thomas Wieland
 }
+
 \seealso{
 \code{\link{swash}}, \code{\link{countries-class}}
 }
+
 \examples{
 data(COVID19Cases_geoRegion)
 # Get Swiss COVID19 cases at NUTS 3 level

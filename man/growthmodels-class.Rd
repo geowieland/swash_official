@@ -85,7 +85,7 @@ Wieland T (2020) Flatten the Curve! Modeling SARS-CoV-2/COVID-19 Growth in Germa
 \emph{REGION} 7(2), 43–83. 
 \doi{https://doi.org/10.18335/region.v7i2.324}
 
-Zeileis C, Kleiber W, Krämer K, Hornik, K (2003) Testing and dating of structural changes in practice.
+Zeileis C, Kleiber W, Krämer K, Hornik K (2003) Testing and dating of structural changes in practice.
 \emph{Computational Statistics & Data Analysis} 44(1-2), 109-123. 
 \doi{https://doi.org/10.1016/S0167-9473(03)00030-6}
 }

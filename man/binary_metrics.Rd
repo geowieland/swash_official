@@ -33,7 +33,9 @@ binary_metrics(
 }
 
 \details{
-The function computes model performance metrics for binary outcomes. Observed and expected data must be stated by the user. The function returns sensitivity, specificity, accuracy, and no-information rate.
+The function computes model performance metrics for binary outcomes. 
+The user must provide the observed and expected data. 
+The function returns sensitivity, specificity, accuracy, and no-information rate.
 }
 
 \value{

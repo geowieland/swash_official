@@ -6,7 +6,7 @@
 Fit metrics for binary logit model
 }
 \description{
-Calculation of fit metrics for binary variables (Sensitivity, specificity, accuracy) out of binary logit models (\code{glm} object) 
+Calculation of fit metrics for binary variables (Sensitivity, specificity, accuracy) for binary logit models (\code{glm} object) 
 }
 \usage{
 binary_metrics_glm(
@@ -25,7 +25,9 @@ binary_metrics_glm(
 }
 
 \details{
-The function computes model performance metrics for binary outcomes. A binary logit model (glm) must be stated by the user. The function returns sensitivity, specificity, accuracy, and no-information rate.
+The function computes model performance metrics for binary outcomes. 
+The user must provide a binary logit model (\code{glm} object). 
+The function returns sensitivity, specificity, accuracy, and no-information rate.
 }
 
 \value{

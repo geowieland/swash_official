@@ -56,7 +56,7 @@ The function is based on \code{spdep::poly2nb}, which creates neighbours lists,
 and \code{spdep::nb2listw}, which computes spatial weights for neighbours lists.
 Please consult the corresponding documentation for a more detailed description of the parameters.
 The input is a \code{sf} object (spatial data frame) and the results 
-(contained in a \code{{nbmatrix-class}} object) include  
+(contained in a \code{nbmatrix-class} object) include  
 1) a \code{nb} list (\code{poly2nb} result),
 2) a \code{listw} object (spatial weights),
 3) a \code{data.frame} with a linear neighbor matrix,
